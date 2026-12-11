@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Shop — Connexion</title>
+  <style>
+    /* ============================================================
+       Shop — mockup pixel art de la page de connexion
+       Statique, sans dépendance externe ni image externe.
+       Palette de l'application : #1e3a5f / #cbd5e1 / #e5e7eb / #1f2937
+       ============================================================ */
+
+    :root {
+      --navy: #1e3a5f;
+      --navy-dark: #12283f;
+      --navy-light: #2c5382;
+      --slate: #cbd5e1;
+      --slate-light: #e5e7eb;
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --paper: #f1f5f9;
+      --white: #ffffff;
+      --danger: #b91c1c;
+      --danger-dark: #7f1d1d;
+      --danger-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { height: 100%; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Consolas, "Cascadia Mono", "Courier New", ui-monospace, monospace;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--paper);
+      /* Trame pixel : lignes nettes, aucun dégradé flou. */
+      background-image:
+        repeating-linear-gradient(0deg, rgba(30, 58, 95, 0.08) 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(90deg, rgba(30, 58, 95, 0.08) 0 1px, transparent 1px 24px);
+    }
+
+    /* Panneau de connexion -------------------------------------- */
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border: 4px solid var(--navy);
+      box-shadow:
+        10px 10px 0 0 var(--navy),
+        18px 18px 0 0 var(--slate);
+    }
+
+    /* En-tête / logo -------------------------------------------- */
+    .card-header {
+      position: relative;
+      padding: 22px 20px 18px;
+      text-align: center;
+      background: var(--navy);
+      border-bottom: 4px solid var(--slate);
+    }
+
+    /* Bande de dithering pixel sous l'en-tête. */
+    .card-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 4px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--navy) 0 8px,
+        var(--slate) 8px 16px
+      );
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Sac de courses en pixel art, dessiné uniquement en box-shadow. */
+    .logo-bag {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+    }
+
+    .logo-bag::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 4px;
+      background: transparent;
+      box-shadow:
+        /* anse : barre + montants */
+        8px 0 0 var(--slate-light),
+        12px 0 0 var(--slate-light),
+        16px 0 0 var(--slate-light),
+        20px 0 0 var(--slate-light),
+        8px 4px 0 var(--slate-light),
+        20px 4px 0 var(--slate-light),
+        8px 8px 0 var(--slate-light),
+        20px 8px 0 var(--slate-light),
+        /* corps du sac */
+        4px 12px 0 var(--slate-light),
+        8px 12px 0 var(--slate-light),
+        12px 12px 0 var(--slate-light),
+        16px 12px 0 var(--slate-light),
+        20px 12px 0 var(--slate-light),
+        24px 12px 0 var(--slate-light),
+        4px 16px 0 var(--slate-light),
+        8px 16px 0 var(--slate),
+        12px 16px 0 var(--slate-light),
+        16px 16px 0 var(--slate-light),
+        20px 16px 0 var(--slate-light),
+        24px 16px 0 var(--slate-light),
+        4px 20px 0 var(--slate-light),
+        8px 20px 0 var(--slate),
+        12px 20px 0 var(--slate-light),
+        16px 20px 0 var(--slate-light),
+        20px 20px 0 var(--slate-light),
+        24px 20px 0 var(--slate-light),
+        4px 24px 0 var(--slate-light),
+        8px 24px 0 var(--slate),
+        12px 24px 0 var(--slate-light),
+        16px 24px 0 var(--slate-light),
+        20px 24px 0 var(--slate-light),
+        24px 24px 0 var(--slate-light),
+        4px 28px 0 var(--slate-light),
+        8px 28px 0 var(--slate-light),
+        12px 28px 0 var(--slate-light),
+        16px 28px 0 var(--slate-light),
+        20px 28px 0 var(--slate-light),
+        24px 28px 0 var(--slate-light);
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 3px 3px 0 var(--navy-dark);
+    }
+
+    .brand-sub {
+      margin: 6px 0 0;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    /* Corps du formulaire --------------------------------------- */
+    .card-body {
+      padding: 26px 24px 22px;
+    }
+
+    .title {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    /* Petit carré pixel devant chaque libellé. */
+    .label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: 0 0 auto;
+      background: var(--navy);
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      margin: 0;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--ink);
+      background: var(--white);
+      border: 3px solid #94a3b8;
+      border-radius: 0;
+      box-shadow: inset 3px 3px 0 rgba(30, 58, 95, 0.1);
+      appearance: none;
+    }
+
+    input[type="email"]::placeholder,
+    input[type="password"]::placeholder {
+      color: #6b7280;
+      opacity: 1;
+    }
+
+    input[type="email"]:hover,
+    input[type="password"]:hover {
+      border-color: #64748b;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--navy);
+      background: #f8fafc;
+    }
+
+    input[type="email"]:focus-visible,
+    input[type="password"]:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    /* Zone d'erreur (masquée par défaut) ------------------------ */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding: 12px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--danger-dark);
+      background: var(--danger-bg);
+      border: 3px solid var(--danger);
+      border-left-width: 8px;
+      box-shadow: 4px 4px 0 rgba(185, 28, 28, 0.22);
+    }
+
+    .alert:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    .alert-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--danger);
+    }
+
+    .alert strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    [hidden] { display: none !important; }
+
+    /* Ligne « se souvenir / mot de passe oublié » --------------- */
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin: 4px 0 20px;
+    }
+
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Case à cocher pixel : l'input natif reste accessible au clavier. */
+    .checkbox {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .box {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      background: var(--white);
+      border: 3px solid var(--navy);
+      box-shadow: 3px 3px 0 rgba(30, 58, 95, 0.18);
+    }
+
+    .box::after {
+      content: "";
+      width: 8px;
+      height: 4px;
+      border-left: 3px solid var(--white);
+      border-bottom: 3px solid var(--white);
+      transform: rotate(-45deg) translate(1px, -1px);
+      opacity: 0;
+    }
+
+    .checkbox:checked + .box {
+      background: var(--navy);
+    }
+
+    .checkbox:checked + .box::after {
+      opacity: 1;
+    }
+
+    .checkbox:focus-visible + .box {
+      outline: 3px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    /* Liens ----------------------------------------------------- */
+    a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 2px;
+      background: var(--slate-light);
+    }
+
+    .link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .link:hover {
+      background: var(--slate-light);
+    }
+
+    /* Bouton principal ------------------------------------------ */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--navy);
+      border: 3px solid var(--navy-dark);
+      border-radius: 0;
+      cursor: pointer;
+      box-shadow: 6px 6px 0 0 var(--navy-dark);
+    }
+
+    .btn:hover {
+      background: var(--navy-light);
+    }
+
+    .btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 0 var(--navy-dark);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 4px;
+    }
+
+    /* Pied de carte --------------------------------------------- */
+    .card-footer {
+      padding: 14px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--slate-light);
+      border-top: 3px solid var(--navy);
+    }
+
+    .card-footer p {
+      margin: 0;
+    }
+
+    .card-footer a {
+      font-weight: 700;
+    }
+
+    /* Responsive ------------------------------------------------- */
+    @media (max-width: 480px) {
+      body {
+        padding: 18px 14px;
+      }
+
+      .card {
+        box-shadow:
+          6px 6px 0 0 var(--navy),
+          11px 11px 0 0 var(--slate);
+      }
+
+      .card-header {
+        padding: 18px 16px 14px;
+      }
+
+      .brand-name {
+        font-size: 1.3rem;
+      }
+
+      .card-body {
+        padding: 20px 16px 18px;
+      }
+
+      .card-footer {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="card-header">
+      <div class="brand">
+        <span class="logo-bag" aria-hidden="true"></span>
+        <span class="brand-name">Shop</span>
+      </div>
+      <p class="brand-sub">Espace client</p>
+    </header>
+
+    <div class="card-body">
+      <h1 class="title">Connexion</h1>
+      <p class="subtitle">Accédez à votre compte pour suivre vos commandes.</p>
+
+      <!-- État d'erreur : masqué par défaut, affiché par le script de démonstration. -->
+      <div class="alert" id="login-error" role="alert" aria-live="assertive" tabindex="-1" hidden>
+        <span class="alert-icon" aria-hidden="true">!</span>
+        <span>
+          <strong>Identifiants incorrects</strong>
+          Vérifiez votre e-mail et votre mot de passe.
+        </span>
+      </div>
+
+      <form id="login-form" method="post" action="#" novalidate>
+        <div class="field">
+          <label class="label" for="email">E-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="vous@exemple.fr"
+            required
+            aria-describedby="login-error">
+        </div>
+
+        <div class="field">
+          <label class="label" for="password">Mot de passe</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            required
+            aria-describedby="login-error">
+        </div>
+
+        <div class="row">
+          <label class="check" for="remember">
+            <input class="checkbox" id="remember" name="remember" type="checkbox">
+            <span class="box" aria-hidden="true"></span>
+            <span>Se souvenir de moi</span>
+          </label>
+          <a class="link" href="#">Mot de passe oublié ?</a>
+        </div>
+
+        <button class="btn" type="submit">Se connecter</button>
+      </form>
+    </div>
+
+    <footer class="card-footer">
+      <p>Pas encore de compte ? <a href="#">Créer un compte</a></p>
+    </footer>
+  </main>
+
+  <script>
+    // Mockup statique : aucune requête vers une API (pas d'authentification côté backend).
+    // Le script se limite à révéler l'état d'erreur de démonstration.
+    (function () {
+      var form = document.getElementById('login-form');
+      var alert = document.getElementById('login-error');
+      var email = document.getElementById('email');
+      var password = document.getElementById('password');
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        alert.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        password.setAttribute('aria-invalid', 'true');
+        alert.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
