@@ -10,9 +10,9 @@ jobs:
 
         steps:
             - name: step 1
-              run: ls -la
+              uses: actions/checkout@v7
             - name: step 2
-              run: echo "step 2 terminé"
+              run: ls -la
     job2:
         runs-on: ubuntu-latest
 
